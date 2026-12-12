@@ -231,3 +231,35 @@ void left_Preload() {
     chassis.setPose(0,0,0); //RESET
     }
 }
+
+void current_auton() {
+    int i = 1;
+    int liftHeight = 0;
+    chassis.setPose(0, 2.5, 0);
+    for (i = 1; i < 3; i++) {
+    chassis.moveToPoint(0, 8.5, 1000,{.forwards=true},true); // drive away from matchload
+    liftMotors.move(127);
+    pros::delay(400*i);
+    liftMotors.brake();
+    chassis.turnToHeading(90, 750,{}, false); // turn to goal
+    pros::delay(100);
+    chassis.moveToPoint(-26,8, 700,{.forwards=false,.minSpeed=90},false); //drive to goal
+    chassis.moveToPoint(-27,8, 900,{.forwards=false, .maxSpeed = 75},false); //drive to goal
+    liftMotors.move(-127);
+    pros::delay(200*i);
+    liftMotors.brake();
+    clawMotors.move(-127); //score
+    pros::delay(200);
+    chassis.moveToPoint(-5,8, 1500,{.forwards=true, .minSpeed=70},false); // drive away from goal
+    liftMotors.move(-127);
+    pros::delay(200*i);
+    liftMotors.brake();
+    clawMotors.move(127);
+    pros::delay(100);
+    chassis.turnToHeading(0, 900,{}, false); // turn to matchload
+    pros::delay(300);
+    chassis.moveToPoint(0, 0, 750,{.forwards=false},false); // go into matchload
+    pros::delay(250);
+    chassis.setPose(0,0,0); //RESET
+    }
+}

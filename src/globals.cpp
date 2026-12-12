@@ -33,7 +33,7 @@ pros::Rotation verticalEnc(-13);
 // horizontal tracking wheel.
 //lemlib::TrackingWheel horizontalTrackingWheel(&horizontalEnc,lemlib::Omniwheel::NEW_2, -2.75);
 // vertical tracking wheel.
-lemlib::TrackingWheel verticalTrackingWheel(&verticalEnc,Omniwheel::NEW_2, 0);//do not change the 2.0, it is the distance from the center of the robot to the tracking wheel in inches
+lemlib::TrackingWheel verticalTrackingWheel(&verticalEnc,2, 0);//do not change the 2.0, it is the distance from the center of the robot to the tracking wheel in inches
 
 // drivetrain settings
 lemlib::Drivetrain drivetrain(&leftMotors, // left motor group
