@@ -12,8 +12,8 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 // motor groups
 pros::MotorGroup leftMotors({-1, -2}, pros::MotorGears::blue);
 pros::MotorGroup rightMotors({9, 10}, pros::MotorGears::blue);
-pros::MotorGroup liftMotors({4, -6, 5, -7}, pros::MotorGears::green);
-pros::MotorGroup rollerMotors({19}, pros::MotorGears::blue);
+pros::MotorGroup liftMotors({-4, 6, 5, -7}, pros::MotorGears::green);
+pros::MotorGroup rollerMotors({-3}, pros::MotorGears::green);
 pros::MotorGroup clawMotors({-12}, pros::MotorGears::green);
 
 //Inertial Sensor
@@ -27,20 +27,20 @@ pros::Distance distanceRight(15);
 pros::Rotation liftMotorsEnc(3);
 // tracking wheels
 // horizontal tracking wheel encoder.
-pros::Rotation horizontalEnc(-14);
+//pros::Rotation horizontalEnc(-14);
 // vertical tracking wheel encoder.
 pros::Rotation verticalEnc(-13);
 // horizontal tracking wheel.
-lemlib::TrackingWheel horizontalTrackingWheel(&horizontalEnc,lemlib::Omniwheel::NEW_2, -2.75);
+//lemlib::TrackingWheel horizontalTrackingWheel(&horizontalEnc,lemlib::Omniwheel::NEW_2, -2.75);
 // vertical tracking wheel.
-lemlib::TrackingWheel verticalTrackingWheel(&verticalEnc, 2.0, 0);//do not change the 2.0, it is the distance from the center of the robot to the tracking wheel in inches
+lemlib::TrackingWheel verticalTrackingWheel(&verticalEnc,Omniwheel::NEW_2, 0);//do not change the 2.0, it is the distance from the center of the robot to the tracking wheel in inches
 
 // drivetrain settings
 lemlib::Drivetrain drivetrain(&leftMotors, // left motor group
                               &rightMotors, // right motor group
                               12.75, // 12 inch track width
-                              lemlib::Omniwheel::NEW_325, // using 3.25" omnis
-                              360, // drivetrain rpm is 360
+                              lemlib::Omniwheel::NEW_275, // using 3.25" omnis
+                              450, // drivetrain rpm is 450
                               2 // horizontal drift is 2. If we had traction wheels, it would have been 8
 );
 
@@ -72,7 +72,7 @@ lemlib::ControllerSettings angularController(2.3, // proportional gain (kP)
 // sensors for odometry
 lemlib::OdomSensors sensors(&verticalTrackingWheel, // vertical tracking wheel
                             nullptr, // vertical tracking wheel 2, set to nullptr as we don't have a second one
-                            &horizontalTrackingWheel, // horizontal tracking wheel
+                            nullptr, // horizontal tracking wheel
                             nullptr, // horizontal tracking wheel 2, set to nullptr as we don't have a second one
                             &imu // inertial sensor
 );

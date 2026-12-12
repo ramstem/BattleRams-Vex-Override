@@ -93,5 +93,5 @@ bool moveLiftToPreset(int preset, std::uint32_t timeoutMs) {
 }
 
 void roller() {
-    rollerMotors.move(127); // move front intake at full speed
+    rollerMotors.move(-127); // move front intake at full speed
 }
