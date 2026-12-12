@@ -52,6 +52,8 @@ void initialize() {
         {"AUTON TEST", auto_starter_test},
         {"LEFT PRELOAD", left_Preload},
         {"CURRENT AUTON", current_auton},
+        {"PID FORWARD 24 IN", auto_forward_pid_test},
+        {"PID TURN 90 DEG", auto_turn_pid_test},
     });
 }
 /**

@@ -11,6 +11,35 @@
 
 using namespace lemlib;
 
+void auto_forward_pid_test() {
+    constexpr float targetY = 24.0f;
+    chassis.setPose(0, 0, 0);
+    chassis.moveToPoint(0, targetY, 4000, {.maxSpeed = 45}, false);
+    pros::delay(750);
+
+    const auto pose = chassis.getPose();
+    std::printf("PID FORWARD: target Y=%.1f in, final X=%.2f in, Y=%.2f in, heading=%.2f deg\n",
+                targetY, pose.x, pose.y, pose.theta);
+}
+
+void auto_turn_pid_test() {
+    constexpr float targetHeading = 90.0f;
+    chassis.setPose(0, 0, 0);
+    const auto started = pros::millis();
+    // Match the earlier clockwise turn test so the results are comparable.
+    chassis.turnToHeading(targetHeading, 3000,
+                          {.maxSpeed = 45, .minSpeed = 23, .earlyExitRange = 7.5f}, false);
+    const auto elapsedMs = pros::millis() - started;
+    leftMotors.brake();
+    rightMotors.brake();
+    pros::delay(500);
+
+    const auto pose = chassis.getPose();
+    robot_ui::recordTurnTestTime(elapsedMs);
+    std::printf("PID TURN: target=%.1f deg, final heading=%.2f deg, X=%.2f in, Y=%.2f in, motion time=%lu ms\n",
+                targetHeading, pose.theta, pose.x, pose.y, static_cast<unsigned long>(elapsedMs));
+}
+
 // Start at (0, 0) facing +Y, with a zeroed lift and clear space for the route.
 // Coordinates are inches from the starting pose. Heading increases clockwise.
 //write my auton here
