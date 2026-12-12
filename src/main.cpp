@@ -134,6 +134,8 @@ void opcontrol() {
     bool clawMotorErrorReported = false;
     bool autonTestPaused = false;
     bool driveHoldButtonReady = false;
+    bool slowDriveEnabled = false;
+    bool speedToggleReady = false;
     std::optional<double> liftTarget;
     bool liftHoming = false;
     std::optional<std::uint32_t> liftHomeProbeStarted;
@@ -189,6 +191,7 @@ void opcontrol() {
             liftPresetButtonsReady = false;
             liftZeroButtonReady = false;
             driveHoldButtonReady = false;
+            speedToggleReady = false;
             if (!autonTestPaused) {
                 // The Brain test manages drivetrain braking independently.
                 driveBrakeBeforeHold.store(pros::MotorBrake::invalid);
@@ -207,6 +210,13 @@ void opcontrol() {
         const bool driveSticksValid = controllerConnected &&
                                      leftY >= -127 && leftY <= 127 &&
                                      rightX >= -127 && rightX <= 127;
+        // Require a release before accepting another R1 press.
+        const auto speedToggle = controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1);
+        if (controllerConnected && speedToggleReady && speedToggle == 1) {
+            slowDriveEnabled = !slowDriveEnabled;
+        }
+        speedToggleReady = controllerConnected && speedToggle == 0;
+
         const auto holdButton = controller.get_digital(pros::E_CONTROLLER_DIGITAL_RIGHT);
         const bool holdInputValid = controllerConnected &&
                                     (holdButton == 0 || holdButton == 1);
@@ -232,7 +242,18 @@ void opcontrol() {
         }
 
         if (driveBrakeBeforeHold.load() == pros::MotorBrake::invalid) {
-            chassis.arcade(driveSticksValid ? leftY : 0, driveSticksValid ? rightX : 0,false, 0.65f);
+            const int throttle = driveSticksValid ? leftY : 0;
+            const int turn = driveSticksValid ? rightX : 0;
+            if (slowDriveEnabled) {
+                const float curvedThrottle = throttleCurve.curve(throttle);
+                const float curvedTurn = steerCurve.curve(turn);
+                // Limit the combined command so either side stays at half power or less.
+                const float scale = 63.5f / std::max(127.0f, std::abs(curvedThrottle) + std::abs(curvedTurn));
+                chassis.arcade(static_cast<int>(curvedThrottle * scale),
+                               static_cast<int>(curvedTurn * scale), true);
+            } else {
+                chassis.arcade(throttle, turn, false, 0.65f);
+            }
         }
 
         // The optical sensor has been removed. Keep manual roller control.
@@ -257,7 +278,7 @@ void opcontrol() {
         }
 
 
-        const auto manualUp = controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1);
+        const auto manualUp = controller.get_digital(pros::E_CONTROLLER_DIGITAL_X);
         const auto manualDown = controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1);
         const auto stepUp = controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP);
         const auto stepDown = controller.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN);
