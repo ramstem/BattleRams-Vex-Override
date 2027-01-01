@@ -12,9 +12,9 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 // motor groups
 pros::MotorGroup leftMotors({-1, -2}, pros::MotorGears::blue);
 pros::MotorGroup rightMotors({9, 10}, pros::MotorGears::blue);
-pros::MotorGroup liftMotors({-4, 6, 5, -7}, pros::MotorGears::green);
+pros::MotorGroup liftMotors({-4, 6, 5, -8}, pros::MotorGears::green);
 pros::MotorGroup rollerMotors({-3}, pros::MotorGears::green);
-pros::MotorGroup clawMotors({-12}, pros::MotorGears::green);
+pros::MotorGroup clawMotors({-14}, pros::MotorGears::green);
 
 //Inertial Sensor
 pros::Imu imu(20);
@@ -39,7 +39,7 @@ lemlib::TrackingWheel verticalTrackingWheel(&verticalEnc,2, 0);//do not change t
 lemlib::Drivetrain drivetrain(&leftMotors, // left motor group
                               &rightMotors, // right motor group
                               12.75, // 12 inch track width
-                              lemlib::Omniwheel::NEW_275, // using 3.25" omnis
+                              lemlib::Omniwheel::NEW_275, 
                               450, // drivetrain rpm is 450
                               2 // horizontal drift is 2. If we had traction wheels, it would have been 8
 );

@@ -167,24 +167,24 @@ void left_auton() {
     chassis.moveToPoint(0, 0, 1500,{.forwards=false, .maxSpeed = 25},false); //go into matchload
     clawMotors.move(127); //pickup matchload
     pros::delay(500);
-    for (i = 1; i < 3; i++) {
-        chassis.moveToPoint(0, 8.5, 1000,{.forwards=true},true); // drive away from matchload
+    for (i = 1; i < 4; i++) {
+        chassis.moveToPoint(0, 12, 1000,{.forwards=true},true); // drive away from matchload
         liftMotors.move(127);
-        pros::delay(500*i);
+        pros::delay(400*i);
         liftMotors.brake();
         chassis.turnToHeading(-90, 1000,{}, false); // turn to goal
-        chassis.moveToPoint(26,9, 1200,{.forwards=false},false); //drive to goal
+        chassis.moveToPoint(31,12, 1200,{.forwards=false,.maxSpeed=70},false); //drive to goal
         liftMotors.move(-127);
-        pros::delay(350*i);
+        pros::delay(250*i);
         liftMotors.brake();
-        clawMotors.move(-127); //score
-        chassis.moveToPoint(0,9, 1200,{.forwards=true},true); // drive away from goal
+        clawMotors.move(-80); //score
+        chassis.moveToPoint(1,12, 2000,{.forwards=true,.maxSpeed=70},true); // drive away from goal
         liftMotors.move(-127);
         pros::delay(150*i);
         liftMotors.brake();
         clawMotors.move(127);
-        chassis.turnToHeading(0, 1000,{}, false); // turn to matchload
-        chassis.moveToPoint(0, 0, 1500,{.forwards=false},false); // go into matchload
+        chassis.turnToHeading(0, 1500,{.maxSpeed=40}, false); // turn to matchload
+        chassis.moveToPoint(1, 0, 750,{.forwards=false},false); // go into matchload
         pros::delay(500);
         chassis.setPose(0,0,0); //RESET
     }
