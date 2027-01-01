@@ -3,6 +3,7 @@
 #include "lemlib/chassis/chassis.hpp"
 #include "main.h" // IWYU pragma: export
 #include "robot/auton.h"
+#include "robot/telemetry.hpp"
 #include "functions.h"
 #include <cmath>
 #include <cstdio>
@@ -18,7 +19,7 @@ void auto_forward_pid_test() {
     pros::delay(750);
 
     const auto pose = chassis.getPose();
-    std::printf("PID FORWARD: target Y=%.1f in, final X=%.2f in, Y=%.2f in, heading=%.2f deg\n",
+    robot_telemetry::log("PID FORWARD: target Y=%.1f in, final X=%.2f in, Y=%.2f in, heading=%.2f deg\n",
                 targetY, pose.x, pose.y, pose.theta);
 }
 
@@ -36,7 +37,7 @@ void auto_turn_pid_test() {
 
     const auto pose = chassis.getPose();
     robot_ui::recordTurnTestTime(elapsedMs);
-    std::printf("PID TURN: target=%.1f deg, final heading=%.2f deg, X=%.2f in, Y=%.2f in, motion time=%lu ms\n",
+    robot_telemetry::log("PID TURN: target=%.1f deg, final heading=%.2f deg, X=%.2f in, Y=%.2f in, motion time=%lu ms\n",
                 targetHeading, pose.theta, pose.x, pose.y, static_cast<unsigned long>(elapsedMs));
 }
 
