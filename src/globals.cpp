@@ -72,7 +72,7 @@ lemlib::ControllerSettings angularController(2.3, // proportional gain (kP)
 // sensors for odometry
 lemlib::OdomSensors sensors(&verticalTrackingWheel, // vertical tracking wheel
                             nullptr, // vertical tracking wheel 2, set to nullptr as we don't have a second one
-                            nullptr, // horizontal tracking wheel
+                            &horizontalTrackingWheel, // horizontal tracking wheel
                             nullptr, // horizontal tracking wheel 2, set to nullptr as we don't have a second one
                             &imu // inertial sensor
 );

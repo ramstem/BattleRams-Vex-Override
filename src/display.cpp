@@ -618,6 +618,7 @@ void updateOdometryStatus() {
 
     const lemlib::Pose pose = chassis.getPose();
     const double verticalDistance = verticalTrackingWheel.getDistanceTraveled();
+    const double horizontalDistance = horizontalTrackingWheel.getDistanceTraveled();
     errno = 0;
     const double imuHeading = imu.get_heading();
     // Capture immediately: subsequent device calls can overwrite errno.
@@ -658,8 +659,9 @@ void updateOdometryStatus() {
     std::snprintf(
         trackingText,
         sizeof(trackingText),
-        "Vertical: %7.2f in",
-        verticalDistance
+        "V: %.2f in   H: %.2f in",
+        verticalDistance,
+        horizontalDistance
     );
 
     lv_label_set_text(poseLabel, poseText);
@@ -797,7 +799,7 @@ void createDashboardScreen() {
     );
     trackingLabel = createLabel(
         odometryCard,
-        "Vertical: -- in",
+        "V: -- in   H: -- in",
         10,
         82,
         245,
