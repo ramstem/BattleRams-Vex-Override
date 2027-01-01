@@ -677,9 +677,9 @@ bin/main.cpp.o: src/main.cpp include/main.h include/api.h \
  include/fmt/args.h include/lemlib/logger/message.hpp \
  include/lemlib/logger/infoSink.hpp \
  include/lemlib/logger/telemetrySink.hpp include/claw_toggle.hpp \
- include/robot/auton.h include/pros/apix.h include/api.h \
- include/pros/device.h include/pros/serial.h include/pros/serial.hpp \
- include/display.hpp include/lift_calibration.hpp
+ include/robot/auton.h include/robot/telemetry.hpp include/pros/apix.h \
+ include/api.h include/pros/device.h include/pros/serial.h \
+ include/pros/serial.hpp include/display.hpp include/lift_calibration.hpp
 include/main.h:
 include/api.h:
 include/pros/adi.h:
@@ -1444,6 +1444,7 @@ include/lemlib/logger/infoSink.hpp:
 include/lemlib/logger/telemetrySink.hpp:
 include/claw_toggle.hpp:
 include/robot/auton.h:
+include/robot/telemetry.hpp:
 include/pros/apix.h:
 include/api.h:
 include/pros/device.h:
