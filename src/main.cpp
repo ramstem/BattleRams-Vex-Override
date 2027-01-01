@@ -56,6 +56,7 @@ void initialize() {
         {"CURRENT AUTON", current_auton},
         {"PID FORWARD 24 IN", auto_forward_pid_test},
         {"PID TURN 90 DEG", auto_turn_pid_test},
+        {"PID TURN 180 DEG", auto_turn_180_pid_test},
     });
 }
 /**
