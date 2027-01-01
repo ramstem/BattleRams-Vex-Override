@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "claw_toggle.hpp"
 #include "robot/auton.h"
+#include "robot/telemetry.hpp"
 #include "pros/apix.h"
 #include "display.hpp"
 #include "lift_calibration.hpp"
@@ -38,6 +39,7 @@ void initialize() {
 // Initialize the Brain screen.
      // Keep the robot stationary while this runs.
     chassis.calibrate();
+    robot_telemetry::initialize();
     rollerMotors.set_brake_mode_all(pros::MotorBrake::brake);
     rollerMotors.brake();
 
@@ -251,7 +253,7 @@ void opcontrol() {
         } else {
             const bool motorError = clawMotors.move(clawPower) == PROS_ERR;
             if (motorError && !clawMotorErrorReported) {
-                std::puts("Claw motor command failed. Check Smart Port 12.");
+                robot_telemetry::log("Claw motor command failed. Check Smart Port 12.\n");
             }
             clawMotorErrorReported = motorError;
         }
@@ -271,7 +273,7 @@ void opcontrol() {
         if (liftIdle && liftZeroButtonReady && resetZero) {
             // The driver verifies the carriage is fully down before pressing Left.
             liftMotors.brake();
-            if (!robot_ui::zeroLiftHeight()) std::puts("Manual lift zero failed: encoder unavailable.");
+            if (!robot_ui::zeroLiftHeight()) robot_telemetry::log("Manual lift zero failed: encoder unavailable.\n");
         }
         liftZeroButtonReady = liftIdle && !resetZero;
 
@@ -323,9 +325,9 @@ void opcontrol() {
                     liftHoming = false;
                     if (height) {
                         const char* reason = homeHeightValid ? "travel timeout" : "outside homing range";
-                        std::printf("Lift home: %s at %.2f in. Zero kept.\n", reason, *height);
+                        robot_telemetry::log("Lift home: %s at %.2f in. Zero kept.\n", reason, *height);
                     } else {
-                        std::puts("Lift home: encoder reading unavailable. Zero kept.");
+                        robot_telemetry::log("Lift home: encoder reading unavailable. Zero kept.\n");
                     }
                 } else if (*height > HOME_PROBE_HEIGHT && !liftHomeProbeStarted) {
                     const int power = static_cast<int>(std::clamp(
@@ -346,14 +348,14 @@ void opcontrol() {
                     if (*height <= HOME_MAX_ZERO_HEIGHT && now - liftLastProgress >= HOME_STILL_MS) {
                         liftMotors.brake();
                         if (robot_ui::zeroLiftHeight()) {
-                            std::printf("Lift home: zero reset from %.2f in.\n", *height);
+                            robot_telemetry::log("Lift home: zero reset from %.2f in.\n", *height);
                         } else {
-                            std::puts("Lift home: encoder reset failed. Zero kept.");
+                            robot_telemetry::log("Lift home: encoder reset failed. Zero kept.\n");
                         }
                         liftHoming = false;
                     } else if (now - *liftHomeProbeStarted >= HOME_PROBE_TIMEOUT_MS) {
                         liftHoming = false;
-                        std::printf("Lift home: probe timed out at %.2f in, last motion %.2f in. Zero kept.\n",
+                        robot_telemetry::log("Lift home: probe timed out at %.2f in, last motion %.2f in. Zero kept.\n",
                                     *height, *height - liftProgressHeight);
                     } else {
                         liftHoming = liftMotors.move(-HOME_PROBE_POWER) != PROS_ERR;
@@ -364,7 +366,7 @@ void opcontrol() {
                 continue;
             }
             if (heightValid && liftTarget && now - liftMoveStarted >= LIFT_MOVE_TIMEOUT_MS) {
-                std::printf("Lift preset timed out at %.2f in (target %.2f in)\n",
+                robot_telemetry::log("Lift preset timed out at %.2f in (target %.2f in)\n",
                             *height, *liftTarget);
                 liftTarget.reset();
             }

@@ -1,4 +1,5 @@
 #include "display.hpp"
+#include "robot/telemetry.hpp"
 
 #include "globals.h"
 #include "main.h"
@@ -443,7 +444,10 @@ void autonTestTask() {
     pros::delay(3000);
 
     if (routine != nullptr) {
+        const char* name = getSelectedAutonomousName();
+        robot_telemetry::log("Auton started: %s\n", name);
         routine();
+        robot_telemetry::log("Auton finished: %s\n", name);
     }
 
     stopRobotAfterAutonTest();
@@ -1075,7 +1079,10 @@ void runSelectedAutonomous() {
     const AutonFunction routine = getSelectedAutonFunction();
 
     if (routine != nullptr) {
+        const char* name = getSelectedAutonomousName();
+        robot_telemetry::log("Auton started: %s\n", name);
         routine();
+        robot_telemetry::log("Auton finished: %s\n", name);
     }
 }
 
