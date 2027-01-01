@@ -49,7 +49,7 @@ constexpr std::uint32_t COLOR_WARNING = 0xF39C12;
 constexpr std::uint32_t COLOR_HOT = 0xE74C3C;
 constexpr std::uint32_t COLOR_UNKNOWN = 0x8B949E;
 
-constexpr std::size_t MAX_AUTON_BUTTONS = 8;
+constexpr std::size_t MAX_AUTON_BUTTONS = 9;
 constexpr std::uint32_t DISPLAY_REFRESH_MS = 250;
 
 // -----------------------------------------------------------------------------
@@ -972,28 +972,31 @@ void createAutonScreen() {
     autonButtons.reserve(buttonCount);
     autonButtonLabels.reserve(buttonCount);
 
-    const bool compactRows = buttonCount > 6;
+    const int columns = buttonCount > 8 ? 3 : 2;
+    const int columnSpacing = columns == 3 ? 155 : 235;
+    const int buttonWidth = columns == 3 ? 150 : 225;
+    const bool compactRows = buttonCount > 6 && columns == 2;
     const int rowSpacing = compactRows ? 33 : 43;
     const int buttonHeight = compactRows ? 29 : 38;
 
     for (std::size_t i = 0; i < buttonCount; ++i) {
-        const int column = static_cast<int>(i % 2);
-        const int row = static_cast<int>(i / 2);
-        const int x = 10 + column * 235;
+        const int column = static_cast<int>(i % columns);
+        const int row = static_cast<int>(i / columns);
+        const int x = 10 + column * columnSpacing;
         const int y = 66 + row * rowSpacing;
 
         autonButtonIndices[i] = i;
 
         lv_obj_t* button = lv_button_create(autonScreen);
         lv_obj_set_pos(button, x, y);
-        lv_obj_set_size(button, 225, buttonHeight);
+        lv_obj_set_size(button, buttonWidth, buttonHeight);
         styleButton(button, COLOR_CARD);
         lv_obj_set_style_border_width(button, 2, LV_PART_MAIN);
 
         lv_obj_t* label = lv_label_create(button);
         lv_label_set_text(label, autonOptions[i].name);
         lv_label_set_long_mode(label, LV_LABEL_LONG_CLIP);
-        lv_obj_set_width(label, 205);
+        lv_obj_set_width(label, buttonWidth - 10);
         lv_obj_set_style_text_align(label, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
         lv_obj_align(label, LV_ALIGN_CENTER, 0, 0);
 

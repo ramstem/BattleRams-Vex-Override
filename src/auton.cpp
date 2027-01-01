@@ -23,13 +23,12 @@ void auto_forward_pid_test() {
                 targetY, pose.x, pose.y, pose.theta);
 }
 
-void auto_turn_pid_test() {
-    constexpr float targetHeading = 90.0f;
+namespace {
+
+void runTurnPidTest(float targetHeading, int timeoutMs, TurnToHeadingParams params) {
     chassis.setPose(0, 0, 0);
     const auto started = pros::millis();
-    // Match the earlier clockwise turn test so the results are comparable.
-    chassis.turnToHeading(targetHeading, 3000,
-                          {.maxSpeed = 45, .minSpeed = 23, .earlyExitRange = 7.5f}, false);
+    chassis.turnToHeading(targetHeading, timeoutMs, params, false);
     const auto elapsedMs = pros::millis() - started;
     leftMotors.brake();
     rightMotors.brake();
@@ -38,7 +37,18 @@ void auto_turn_pid_test() {
     const auto pose = chassis.getPose();
     robot_ui::recordTurnTestTime(elapsedMs);
     robot_telemetry::log("PID TURN: target=%.1f deg, final heading=%.2f deg, X=%.2f in, Y=%.2f in, motion time=%lu ms\n",
-                targetHeading, pose.theta, pose.x, pose.y, static_cast<unsigned long>(elapsedMs));
+                         targetHeading, pose.theta, pose.x, pose.y, static_cast<unsigned long>(elapsedMs));
+}
+
+} // namespace
+
+void auto_turn_pid_test() {
+    // Use the earlier 90-degree test settings so results stay comparable.
+    runTurnPidTest(90.0f, 3000, {.maxSpeed = 45, .minSpeed = 23, .earlyExitRange = 7.5f});
+}
+
+void auto_turn_180_pid_test() {
+    runTurnPidTest(180.0f, 4000, {.direction = AngularDirection::CW_CLOCKWISE, .maxSpeed = 45});
 }
 
 // Start at (0, 0) facing +Y, with a zeroed lift and clear space for the route.
