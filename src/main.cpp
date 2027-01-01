@@ -234,7 +234,7 @@ void opcontrol() {
         }
 
         if (driveBrakeBeforeHold.load() == pros::MotorBrake::invalid) {
-            chassis.arcade(driveSticksValid ? leftY : 0, driveSticksValid ? rightX : 0,false, 0.15f);
+            chassis.arcade(driveSticksValid ? leftY : 0, driveSticksValid ? rightX : 0, false, 0.75f);
         }
 
         // The optical sensor has been removed. Keep manual roller control.
